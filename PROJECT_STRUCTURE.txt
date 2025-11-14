@@ -1,0 +1,139 @@
+vigilancia/
+├── README.md                    # Documentación principal del proyecto
+├── SETUP.md                     # Guía de configuración inicial
+├── ARCHITECTURE.md              # Documentación de arquitectura
+├── package.json                 # Scripts del monorepo
+├── Makefile                     # Comandos útiles de desarrollo
+├── docker-compose.yml           # Orquestación de servicios con Docker
+├── .gitignore                   # Archivos ignorados por Git
+├── .dockerignore                # Archivos ignorados por Docker
+│
+├── backend/                     # Servidor Node.js/Express/Prisma
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── Dockerfile
+│   ├── .env.example             # Template de variables de entorno
+│   ├── .gitignore
+│   ├── prisma/
+│   │   └── schema.prisma        # Esquema de base de datos
+│   ├── src/
+│   │   ├── index.ts             # Punto de entrada del servidor
+│   │   ├── config/
+│   │   │   ├── database.ts      # Configuración de Prisma
+│   │   │   └── logger.ts        # Configuración de Winston logger
+│   │   ├── controllers/         # Controladores REST
+│   │   ├── services/            # Lógica de negocio
+│   │   ├── routes/              # Definición de rutas
+│   │   ├── models/              # Modelos de datos
+│   │   ├── middleware/          # Middleware de Express
+│   │   └── config/              # Configuraciones
+│   └── scripts/                 # Scripts de utilidad
+│
+├── ml-service/                  # Servicio de Machine Learning (Python/FastAPI)
+│   ├── requirements.txt         # Dependencias de Python
+│   ├── Dockerfile
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── notebooks/               # Jupyter notebooks para experimentación
+│   └── src/
+│       ├── __init__.py
+│       ├── app.py               # API FastAPI
+│       ├── config.py            # Configuración del servicio
+│       └── recognition.py       # Lógica de reconocimiento facial/mascotas
+│
+└── frontend/                    # App móvil React Native/Expo
+    ├── package.json
+    ├── app.json                 # Configuración de Expo
+    ├── tsconfig.json
+    ├── babel.config.js
+    ├── App.tsx                  # Componente raíz
+    ├── .env.example
+    ├── .gitignore
+    └── src/
+        ├── components/          # Componentes reutilizables
+        ├── screens/             # Pantallas de la app
+        │   ├── LoginScreen.tsx
+        │   ├── HomeScreen.tsx
+        │   ├── CamerasScreen.tsx
+        │   ├── PersonsScreen.tsx
+        │   ├── PetsScreen.tsx
+        │   └── DetectionsScreen.tsx
+        ├── navigation/          # Navegación de la app
+        │   └── MainNavigator.tsx
+        ├── contexts/            # Context API de React
+        │   ├── AuthContext.tsx
+        │   └── NotificationContext.tsx
+        ├── services/            # Servicios de API
+        │   └── api.ts
+        └── utils/               # Utilidades
+
+ARCHIVOS CLAVE CREADOS:
+
+Backend (Node.js/TypeScript):
+  ✓ Configuración de Express con Socket.IO
+  ✓ Prisma schema con modelos de User, Camera, Detection, etc.
+  ✓ Logger con Winston
+  ✓ Configuración de base de datos
+  ✓ Plantilla .env con todas las variables necesarias
+
+ML Service (Python/FastAPI):
+  ✓ API REST con FastAPI
+  ✓ Servicio de reconocimiento facial con face_recognition
+  ✓ Estructura para detección de mascotas
+  ✓ Configuración con Pydantic Settings
+  ✓ Endpoints para entrenamiento y detección
+
+Frontend (React Native/Expo):
+  ✓ Configuración de Expo con TypeScript
+  ✓ Sistema de navegación (Stack + Tab Navigator)
+  ✓ Context API para autenticación
+  ✓ Context API para notificaciones push
+  ✓ Servicio de API con Axios
+  ✓ Pantallas básicas implementadas
+  ✓ Configuración de Firebase para push notifications
+
+Docker:
+  ✓ Dockerfile para backend
+  ✓ Dockerfile para ml-service
+  ✓ docker-compose.yml con PostgreSQL, Backend y ML Service
+
+Documentación:
+  ✓ README.md completo con instrucciones
+  ✓ SETUP.md con guía de configuración paso a paso
+  ✓ ARCHITECTURE.md con diagramas y explicaciones técnicas
+
+Herramientas de Desarrollo:
+  ✓ Makefile con comandos útiles
+  ✓ package.json root con scripts de monorepo
+  ✓ .gitignore configurado
+  ✓ .dockerignore configurado
+
+PRÓXIMOS PASOS RECOMENDADOS:
+
+1. Configuración Inicial:
+   - Copiar .env.example a .env en cada servicio
+   - Configurar credenciales de PostgreSQL
+   - Configurar credenciales de Firebase
+   - Configurar URL RTSP de la cámara
+
+2. Instalación de Dependencias:
+   - Backend: cd backend && npm install
+   - ML Service: cd ml-service && python3 -m venv venv && pip install -r requirements.txt
+   - Frontend: cd frontend && npm install
+
+3. Base de Datos:
+   - cd backend && npx prisma migrate dev
+   - npx prisma generate
+
+4. Desarrollo:
+   - Iniciar servicios con: make dev
+   - O con Docker: make docker-up
+
+5. Implementaciones Pendientes:
+   - Completar controladores y rutas del backend
+   - Implementar streaming RTSP con FFmpeg
+   - Completar detección de mascotas en ML service
+   - Implementar componentes UI del frontend
+   - Añadir visualización del stream en vivo
+   - Configurar Firebase Cloud Messaging
+

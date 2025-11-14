@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: vigilancia-postgres
+    environment:
+      POSTGRES_USER: vigilancia
+      POSTGRES_PASSWORD: vigilancia_password
+      POSTGRES_DB: vigilancia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - vigilancia-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vigilancia-backend
+    environment:
+      DATABASE_URL: postgresql://vigilancia:vigilancia_password@postgres:5432/vigilancia_db?schema=public
+      ML_SERVICE_URL: http://ml-service:8000
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - ml-service
+    volumes:
+      - ./backend/logs:/app/logs
+    networks:
+      - vigilancia-network
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: vigilancia-ml-service
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      BACKEND_URL: http://backend:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ml_models:/app/models
+      - ml_temp:/app/temp
+      - ./ml-service/logs:/app/logs
+    networks:
+      - vigilancia-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  ml_models:
+  ml_temp:
+
+networks:
+  vigilancia-network:
+    driver: bridge

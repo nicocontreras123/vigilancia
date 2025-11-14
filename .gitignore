@@ -1,0 +1,83 @@
+# Dependencies
+node_modules/
+*/node_modules/
+venv/
+env/
+ENV/
+
+# Environment variables (CRÍTICO - NO SUBIR)
+.env
+.env.local
+.env.*.local
+backend/.env
+ml-service/.env
+frontend/.env
+
+# Build output
+dist/
+build/
+*/dist/
+*/build/
+*.pyc
+__pycache__/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pm2.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Models and data
+models/
+ml-service/models/
+temp/
+data/
+*.pkl
+*.h5
+
+# Expo
+.expo/
+.expo-shared/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Firebase (CRÍTICO - NO SUBIR)
+google-services.json
+GoogleService-Info.plist
+firebase-debug.log
+
+# Uploads & Streams
+uploads/
+streams/
+backend/uploads/
+backend/streams/
+
+# PM2
+.pm2/
+*.pid
+
+# Prisma migrations (opcional, depende de tu workflow)
+# prisma/migrations/
+
+# Apple
+*.ipa
+*.app
+*.dSYM.zip
+*.dSYM

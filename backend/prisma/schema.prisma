@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  devices   Device[]
+
+  @@map("users")
+}
+
+model KnownPerson {
+  id          String   @id @default(uuid())
+  name        String
+  relationship String? // family, friend, neighbor, etc.
+  photos      Photo[]
+  detections  Detection[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("known_persons")
+}
+
+model KnownPet {
+  id          String   @id @default(uuid())
+  name        String
+  species     String   // dog, cat, etc.
+  breed       String?
+  photos      Photo[]
+  detections  Detection[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("known_pets")
+}
+
+model Photo {
+  id            String        @id @default(uuid())
+  url           String
+  s3Key         String?
+  personId      String?
+  petId         String?
+  person        KnownPerson?  @relation(fields: [personId], references: [id], onDelete: Cascade)
+  pet           KnownPet?     @relation(fields: [petId], references: [id], onDelete: Cascade)
+  createdAt     DateTime      @default(now())
+
+  @@map("photos")
+}
+
+model Detection {
+  id              String        @id @default(uuid())
+  type            DetectionType
+  confidence      Float
+  isKnown         Boolean       @default(false)
+  personId        String?
+  petId           String?
+  person          KnownPerson?  @relation(fields: [personId], references: [id])
+  pet             KnownPet?     @relation(fields: [petId], references: [id])
+  imageUrl        String?
+  videoClipUrl    String?
+  timestamp       DateTime      @default(now())
+  notificationSent Boolean      @default(false)
+  cameraId        String?
+  camera          Camera?       @relation(fields: [cameraId], references: [id])
+
+  @@map("detections")
+  @@index([timestamp])
+  @@index([isKnown])
+}
+
+model Camera {
+  id          String      @id @default(uuid())
+  name        String
+  location    String
+  type        CameraType  @default(RTSP)  // RTSP or WEBCAM
+  rtspUrl     String?     // Optional for RTSP cameras
+  webcamId    String?     // Optional for webcam (device ID or index)
+  ip          String?     // Optional for RTSP cameras
+  port        Int?        // Optional for RTSP cameras
+  username    String?     // Optional for RTSP cameras
+  password    String?     // Optional for RTSP cameras
+  hasFlash     Boolean     @default(false) // Whether camera has flash capability
+  isActive    Boolean     @default(true)
+  detections  Detection[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@map("cameras")
+}
+
+model Device {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fcmToken        String   @unique
+  deviceType      String   // ios, android, web
+  deviceName      String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("devices")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum DetectionType {
+  PERSON
+  PET
+}
+
+enum CameraType {
+  RTSP
+  WEBCAM
+}

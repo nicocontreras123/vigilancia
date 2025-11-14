@@ -1,0 +1,37 @@
+{
+  "name": "vigilancia-monorepo",
+  "version": "1.0.0",
+  "description": "Sistema de monitoreo con reconocimiento de personas y mascotas",
+  "private": true,
+  "scripts": {
+    "setup": "npm run setup:backend && npm run setup:ml && npm run setup:frontend",
+    "setup:backend": "cd backend && npm install",
+    "setup:ml": "cd ml-service && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+    "setup:frontend": "cd frontend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:ml\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run start:dev",
+    "dev:ml": "cd ml-service && source venv/bin/activate && uvicorn src.app:app --reload",
+    "dev:frontend": "cd frontend && npm start",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "prisma:migrate": "cd backend && npx prisma migrate dev",
+    "prisma:studio": "cd backend && npx prisma studio"
+  },
+  "keywords": [
+    "surveillance",
+    "monitoring",
+    "face-recognition",
+    "pet-detection",
+    "rtsp",
+    "cloudcam"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "form-data": "^4.0.4"
+  }
+}
